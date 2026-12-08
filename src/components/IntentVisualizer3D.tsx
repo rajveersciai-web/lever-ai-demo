@@ -80,7 +80,7 @@ export const IntentVisualizer3D: React.FC<IntentVisualizer3DProps> = ({ citation
           </div>
           <div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#fff', margin: 0 }}>
-              Executive BI & Trajectory ({currentData?.name || 'MASHVERA Enterprise AI'})
+              Executive BI & Trajectory ({currentData?.name || 'Lever Enterprise AI'})
             </h3>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0 0' }}>
               Real-time multi-curve trajectory analysis • Semantic Match: {(safeSemanticScore * 100).toFixed(1)}% • {safeCitations.length} Sources

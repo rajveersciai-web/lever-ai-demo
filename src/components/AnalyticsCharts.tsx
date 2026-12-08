@@ -25,7 +25,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ queryTopic }) 
           <TrendingUp size={22} color="#22d3ee" /> Lever Enterprise ARR, Competitive Matrix & ACV Simulator
         </h2>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-          Deterministic growth trajectories, market benchmarking against Flow Engineering & Istari Digital, and interactive aerospace ACV economics.
+          Deterministic growth trajectories, market benchmarking against Legacy MBSE & Spreadsheets, and interactive aerospace ACV economics.
           {queryTopic ? <span style={{ display: 'block', marginTop: '0.3rem', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#22d3ee' }}>Active Intent Focus: "{queryTopic}"</span> : null}
         </p>
       </div>
@@ -76,7 +76,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ queryTopic }) 
           </div>
         </div>
 
-        {/* Chart 2: Lever vs. Flow Engineering, Istari, Valispace & Violet Labs */}
+        {/* Chart 2: Lever vs. Legacy MBSE & Spreadsheets & Traditional CAD Workflows */}
         <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', borderRadius: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#fff', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -92,11 +92,11 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ queryTopic }) 
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '0.5rem' }}>
             {[
-              { name: 'Istari Digital', funding: 81.0, color: '#34d399' },
-              { name: 'Flow Engineering', funding: 62.7, color: '#22d3ee' },
-              { name: 'Valispace / Altium', funding: 15.6, color: '#c084fc' },
-              { name: 'Violet Labs', funding: 14.0, color: '#fbbf24' },
-              { name: 'Lever AI Studio (Core)', funding: 24.5, color: '#f43f5e' },
+              { name: 'Boeing $161M', funding: 161.0, color: '#f43f5e' },
+              { name: 'Istari Digital $81M', funding: 81.0, color: '#34d399' },
+              { name: 'Flow Engineering $62.7M', funding: 62.7, color: '#22d3ee' },
+              { name: 'Valispace/Altium $15.6M', funding: 15.6, color: '#c084fc' },
+              { name: 'Violet Labs $14M', funding: 14.0, color: '#fbbf24' },
             ].map((item, i) => (
               <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem' }}>
@@ -106,7 +106,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ queryTopic }) 
                   </span>
                 </div>
                 <div style={{ width: '100%', height: '10px', background: 'rgba(255,255,255,0.06)', borderRadius: '5px', overflow: 'hidden' }}>
-                  <div style={{ width: `${Math.min(100, (item.funding / 90) * 100)}%`, height: '100%', background: item.color, borderRadius: '5px' }} />
+                  <div style={{ width: `${Math.min(100, (item.funding / 175) * 100)}%`, height: '100%', background: item.color, borderRadius: '5px' }} />
                 </div>
               </div>
             ))}

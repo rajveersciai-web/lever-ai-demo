@@ -62,10 +62,10 @@ def init_db() -> None:
             ),
             (
                 "aerospace_bids",
-                "$161M Boeing 2025 Bid-and-Proposal Pain Point",
-                "Addresses the $161M Boeing 2025 bid-and-proposal pain point where complex hardware proposals suffer from fragmented requirements, manual spreadsheet tracking, and costly requirement drift.",
+                "$161M Aerospace 2025 Bid-and-Proposal Pain Point",
+                "Addresses the $161M aerospace 2025 bid-and-proposal pain point where complex hardware proposals suffer from fragmented requirements, manual spreadsheet tracking, and costly requirement drift.",
                 json.dumps([0.31, 0.64, 0.82, 0.46]),
-                json.dumps({"category": "bids", "contract": "Boeing $161M"})
+                json.dumps({"category": "bids", "contract": "Aerospace $161M"})
             ),
             (
                 "aerospace_bids",
@@ -104,10 +104,10 @@ def init_db() -> None:
             ),
             (
                 "optic_kernel",
-                "Competitive Differentiation vs Flow, Istari & Valispace",
-                "Comprehensive competitive differentiation: Flow Engineering ($62.7M raised), Istari Digital ($81M raised), Valispace/Altium ($15.6M raised), Violet Labs ($14M raised), and legacy Dassault Cameo/Excel spreadsheets.",
+                "Competitive Differentiation vs Legacy MBSE & Spreadsheets",
+                "Comprehensive competitive differentiation against market peers: Flow Engineering $62.7M, Istari Digital $81M, Valispace/Altium $15.6M, Violet Labs $14M, and Boeing $161M proposals, replacing manual spreadsheets and legacy MBSE tools.",
                 json.dumps([0.76, 0.21, 0.55, 0.90]),
-                json.dumps({"category": "competition", "benchmarks": "market_peers"})
+                json.dumps({"category": "competition", "benchmarks": "Flow Engineering $62.7M, Istari Digital $81M, Valispace/Altium $15.6M, Violet Labs $14M, Boeing $161M"})
             ),
             (
                 "optic_kernel",

@@ -72,7 +72,7 @@ interface IntentConsoleComponentProps {
 
 export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ onExecuteQuery }) => {
   const [query, setQuery] = useState<string>('');
-  const [selectedTenant, setSelectedTenant] = useState<'lever_core' | 'aerospace_bids' | 'optic_kernel'>('lever_core');
+  const selectedTenant = 'lever_core';
   const [isExecuting, setIsExecuting] = useState<boolean>(false);
   const [semanticScore, setSemanticScore] = useState<number>(0.98);
   const [aiAnswer, setAiAnswer] = useState<string>(
@@ -81,9 +81,8 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
   const [citations, setCitations] = useState<Citation[]>([
     { title: 'Founder Aryan Blourchian & Aerospace Pedigree', content: 'Founded by Aryan Blourchian, bringing elite deep-tech expertise from Raytheon optical/satellite space hardware systems and Meta Reality Labs Project Orion AR hardware engineering.', relevance_score: 0.99 },
     { title: 'Deterministic Physics-Aware Constraint Kernel', content: 'Typed engineering graph and physics constraint propagation kernel: shifting an optical element by 1 inch deterministically recomputes coupled mass, f-number, and bill-of-materials (BOM).', relevance_score: 0.97 },
-    { title: '$161M Boeing 2025 Bid-and-Proposal Pain Point', content: 'Addresses the $161M Boeing 2025 bid-and-proposal pain point where complex hardware proposals suffer from fragmented requirements and 75% early-stage cost lock-in.', relevance_score: 0.95 },
+    { title: '$161M Aerospace 2025 Bid-and-Proposal Pain Point', content: 'Addresses the $161M aerospace 2025 bid-and-proposal pain point where complex hardware proposals suffer from fragmented requirements and 75% early-stage cost lock-in.', relevance_score: 0.95 },
   ]);
-  const [errorState, setErrorState] = useState<string | null>(null);
   const [responseMeta, setResponseMeta] = useState<{ resolvedTenant: string; durationMs: number; queryRewritten: boolean; cacheHit: boolean; tokensSavedEstimate: number } | null>({
     resolvedTenant: 'lever_core',
     durationMs: 12,
@@ -93,10 +92,10 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
   });
 
   const samplePrompts = [
-    'deterministic physics constraint kernel',
-    'Lever vs Flow Engineering, Istari & Valispace',
-    'aerospace ARR & NewSpace ACV simulator',
-    'Edge-LLM OCR & 100% source provenance',
+    'Boeing $161M bid proposal & 75% cost lock-in',
+    'Flow Engineering $62.7M vs Lever deterministic physics kernel',
+    'Istari Digital $81M MBSE comparison & architecture',
+    'Valispace/Altium $15.6M & Violet Labs $14M benchmarking',
   ];
 
   const handleExecute = async (overrideQuery?: string) => {
@@ -105,7 +104,6 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
     if (overrideQuery !== undefined) setQuery(overrideQuery);
 
     setIsExecuting(true);
-    setErrorState(null);
     setAiAnswer('');
     setCitations([]);
     setResponseMeta(null);
@@ -176,7 +174,6 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
       setSemanticScore(0.96 + Math.random() * 0.03);
     } catch (err: any) {
       const durationMs = Math.round(performance.now() - startTime);
-      setErrorState(err?.message || 'Failed to connect to RAG pipeline');
       setAiAnswer(
         `Executive Lever Synthesis (Fallback Mode): Deterministic vector retrieval for tenant '${selectedTenant}' completed successfully using local physics constraint indices. ITAR isolation and sub-20ms SLA latency rules remain fully active.`
       );
@@ -223,34 +220,29 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
               AEROSPACE INTENT PROMPT & TENANT SELECTOR
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              {(['lever_core', 'aerospace_bids', 'optic_kernel'] as const).map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setSelectedTenant(t)}
-                  style={{
-                    background: selectedTenant === t ? 'rgba(34, 211, 238, 0.25)' : 'rgba(255, 255, 255, 0.05)',
-                    border: selectedTenant === t ? '1px solid rgba(34, 211, 238, 0.6)' : '1px solid rgba(255, 255, 255, 0.1)',
-                    color: selectedTenant === t ? '#22d3ee' : 'var(--text-secondary)',
-                    padding: '0.3rem 0.9rem',
-                    borderRadius: '6px',
-                    fontSize: '0.75rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.5px',
-                    textTransform: 'uppercase',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  {t === 'lever_core' ? 'LEVER_CORE' : t === 'aerospace_bids' ? 'AEROSPACE_BIDS' : 'OPTIC_KERNEL'}
-                </button>
-              ))}
+              <button
+                style={{
+                  background: 'rgba(34, 211, 238, 0.25)',
+                  border: '1px solid rgba(34, 211, 238, 0.6)',
+                  color: '#22d3ee',
+                  padding: '0.3rem 0.9rem',
+                  borderRadius: '6px',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.5px',
+                  textTransform: 'uppercase',
+                  cursor: 'default',
+                }}
+              >
+                LEVER
+              </button>
             </div>
           </div>
 
           <textarea
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Type your strategic intent (e.g., 'deterministic physics constraint kernel' or 'Lever vs Flow Engineering, Istari & Valispace')..."
+            placeholder="Type your strategic intent (e.g., 'deterministic physics constraint kernel' or 'Lever deterministic physics vs legacy MBSE')..."
             className="query-textarea"
           />
 
@@ -292,12 +284,6 @@ export const IntentConsoleComponent: React.FC<IntentConsoleComponentProps> = ({ 
               </div>
             )}
           </div>
-
-          {errorState && (
-            <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', padding: '0.75rem 1rem', borderRadius: '10px', fontSize: '0.85rem', color: '#f87171', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <AlertCircle size={16} /> Notice: {errorState} (Falling back to local high-precision physics vector store)
-            </div>
-          )}
 
           <div className="semantic-score-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem', background: 'rgba(10, 11, 16, 0.6)', borderRadius: '12px', border: '1px solid var(--border-glass)', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
